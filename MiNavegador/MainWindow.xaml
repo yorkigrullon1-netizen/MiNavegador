@@ -1,0 +1,81 @@
+﻿<Window x:Class="NovaBrowser.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Nova Browser"
+        Height="700"
+        Width="1200"
+        Background="#202020">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra superior -->
+        <Border Background="#2A2A2A" Grid.Row="0">
+
+            <DockPanel Margin="10">
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+
+                    <Button Name="BtnBack"
+                            Content="◀"
+                            Width="40"
+                            Margin="5"
+                            Click="BtnBack_Click"/>
+
+                    <Button Name="BtnForward"
+                            Content="▶"
+                            Width="40"
+                            Margin="5"
+                            Click="BtnForward_Click"/>
+
+                    <Button Name="BtnRefresh"
+                            Content="⟳"
+                            Width="40"
+                            Margin="5"
+                            Click="BtnRefresh_Click"/>
+
+                </StackPanel>
+
+                <TextBox Name="TxtURL"
+                         Height="30"
+                         Margin="10,0"
+                         VerticalContentAlignment="Center"
+                         KeyDown="TxtURL_KeyDown"
+                         DockPanel.Dock="Left"/>
+
+                <Button Name="BtnSearch"
+                        Content="Buscar"
+                        Width="80"
+                        Margin="5"
+                        Click="BtnSearch_Click"/>
+
+                <Button Name="BtnNewTab"
+                        Content="+"
+                        Width="40"
+                        Margin="5"
+                        Click="BtnNewTab_Click"/>
+
+            </DockPanel>
+
+        </Border>
+
+        <!-- Navegador -->
+        <Grid Grid.Row="1">
+
+            <wv2:WebView2 Name="Browser"/>
+
+            <ProgressBar Name="LoadingBar"
+                         Height="3"
+                         VerticalAlignment="Top"
+                         IsIndeterminate="True"
+                         Visibility="Collapsed"/>
+
+        </Grid>
+
+    </Grid>
+</Window>
